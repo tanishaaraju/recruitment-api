@@ -1,0 +1,235 @@
+{
+  "test_id": "T02",
+  "test_case": "Missing or empty input",
+  "detail": "POST an empty JSON object, then POST with reviewer_role missing",
+  "expected": "Empty body -> 400 empty_body; missing reviewer_role -> 422 naming the field; nothing stored (total stays 24)",
+  "observed": "Empty body -> 400 empty_body; missing reviewer_role -> 422 (fields: reviewer_role); total 24",
+  "pass_fail": "PASS",
+  "run_at": "2026-12-17T11:58:40.445Z",
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "body": {}
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "empty_body",
+            "message": "Request body must be a non-empty JSON object"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "body": {
+          "role": "owner"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "validation_failed",
+            "message": "One or more fields are invalid",
+            "details": [
+              {
+                "field": "reviewer_role",
+                "message": "Required"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/applications"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "total": 24,
+          "limit": 50,
+          "offset": 0,
+          "data": [
+            {
+              "application_id": "APPLICATION-0001",
+              "role": "owner",
+              "status": "pending",
+              "submitted_date": "Submitted Date 1",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0002",
+              "role": "agent",
+              "status": "pending",
+              "submitted_date": "Submitted Date 2",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0003",
+              "role": "owner",
+              "status": "pending",
+              "submitted_date": "Submitted Date 3",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0004",
+              "role": "requester",
+              "status": "closed",
+              "submitted_date": "Submitted Date 4",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0005",
+              "role": "agent",
+              "status": "closed",
+              "submitted_date": "Submitted Date 5",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0006",
+              "role": "requester",
+              "status": "pending",
+              "submitted_date": "Submitted Date 1",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0007",
+              "role": "owner",
+              "status": "closed",
+              "submitted_date": "Submitted Date 2",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0008",
+              "role": "agent",
+              "status": "pending",
+              "submitted_date": "Submitted Date 3",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0009",
+              "role": "agent",
+              "status": "pending",
+              "submitted_date": "Submitted Date 4",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0010",
+              "role": "requester",
+              "status": "closed",
+              "submitted_date": "Submitted Date 5",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0011",
+              "role": "agent",
+              "status": "open",
+              "submitted_date": "Submitted Date 1",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0012",
+              "role": "owner",
+              "status": "closed",
+              "submitted_date": "Submitted Date 2",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0013",
+              "role": "owner",
+              "status": "pending",
+              "submitted_date": "Submitted Date 3",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0014",
+              "role": "requester",
+              "status": "pending",
+              "submitted_date": "Submitted Date 4",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0015",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 5",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0016",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 1",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0017",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 2",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0018",
+              "role": "requester",
+              "status": "open",
+              "submitted_date": "Submitted Date 3",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0019",
+              "role": "agent",
+              "status": "pending",
+              "submitted_date": "Submitted Date 4",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0020",
+              "role": "requester",
+              "status": "open",
+              "submitted_date": "Submitted Date 5",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0021",
+              "role": "agent",
+              "status": "pending",
+              "submitted_date": "Submitted Date 1",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0022",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 2",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0023",
+              "role": "agent",
+              "status": "open",
+              "submitted_date": "Submitted Date 3",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0024",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 4",
+              "reviewer_role": "viewer"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

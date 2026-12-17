@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API City · Observability</title>
+<meta name="claude:search" content="API City is a light, frosted-glass observability dashboard that draws an API as an isometric smart city: each building is an endpoint, height shows request volume and roof glow shows health. Click buildings to see endpoint details, live traffic, service uptime and status-code charts. An Endpoints tab is a working console for a synthetic recruitment applications API (create, list, change status). Similar to a city digital-twin or API monitoring dashboard.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="city" aria-label="Isometric city map of API endpoints"></canvas>
+<svg id="connector" aria-hidden="true"></svg>
+
+<header class="nav glass">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+      <path d="M13 2 23 7.5v11L13 24 3 18.5v-11z" fill="#DBEAFE"/>
+      <path d="M13 2 23 7.5 13 13 3 7.5z" fill="#3B82F6"/>
+      <path d="M13 13v11l10-5.5v-11z" fill="#1D4ED8"/>
+      <rect x="11.6" y="9" width="2.8" height="9" rx="0.6" fill="#fff" opacity=".9"/>
+    </svg>
+    <span>API City</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview" role="tab">Overview</button>
+    <button class="tab" data-tab="endpoints" role="tab">Endpoints</button>
+    <button class="tab" data-tab="traffic" role="tab">Traffic</button>
+    <button class="tab" data-tab="incidents" role="tab">Incidents</button>
+    <button class="tab" data-tab="keys" role="tab">Keys</button>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="searchBtn" aria-label="Search endpoints">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Notifications, 3 open alerts">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+      <span class="badge">3</span>
+    </button>
+    <div class="avatar" aria-label="Signed in as Priya Nair">PN</div>
+  </div>
+  <div class="search-pop glass" id="searchPop" hidden>
+    <input id="searchInput" class="mono" placeholder="Find endpoint, e.g. /payments" autocomplete="off">
+    <ul id="searchResults"></ul>
+  </div>
+</header>
+
+<section class="card glass clock-card">
+  <div class="clock"><span id="clock" class="mono">00:00:00</span><span id="date">--</span></div>
+  <label class="env">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+    <select id="envSelect" aria-label="Environment">
+      <option>Production · eu-west</option>
+      <option>Production · us-east</option>
+      <option>Staging · eu-west</option>
+    </select>
+  </label>
+</section>
+
+<aside class="callout glass" id="callout">
+  <div class="callout-head">
+    <div>
+      <div class="mono callout-title" id="coTitle">POST /payments</div>
+      <div class="muted small" id="coSub">endpoint #P-12</div>
+    </div>
+    <span class="chip" id="coChip">Degraded</span>
+  </div>
+  <dl class="kv">
+    <dt>Requests</dt><dd class="mono" id="coReq">620/s (Rising)</dd>
+    <dt>p95 latency</dt><dd class="mono" id="coP95">640 ms</dd>
+    <dt>Error rate</dt><dd class="mono" id="coErr">1.8%</dd>
+  </dl>
+</aside>
+
+<div class="right-col" id="rightCol">
+  <div class="actions">
+    <button class="btn secondary" id="exportBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>Export logs</button>
+    <button class="btn primary" id="docsBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v6H4V5h6"/></svg>Open in API docs</button>
+  </div>
+
+  <section class="panel glass">
+    <div class="panel-head"><h2>Endpoint details</h2><button class="more" aria-label="More options">&#8942;</button></div>
+    <dl class="details" id="details"></dl>
+  </section>
+
+  <section class="panel glass">
+    <div class="panel-head"><h2>Live traffic</h2><span class="pill">req/s · last 60 min</span></div>
+    <div class="stats">
+      <div><div class="stat mono" id="statPeak">9.4k</div><div class="muted small">Peak today</div></div>
+      <div><div class="stat mono" id="statCur">6.2k</div><div class="muted small">Current</div></div>
+      <div><div class="stat mono warn-text" id="statAlerts">3</div><div class="muted small">Alerts</div></div>
+    </div>
+    <svg id="trafficChart" class="chart" viewBox="0 0 312 104" role="img" aria-label="Requests per minute over the last hour"></svg>
+    <div class="note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2 1 21h22z"/><rect x="11" y="9" width="2" height="6" fill="#fff"/><rect x="11" y="16.5" width="2" height="2" fill="#fff"/></svg>
+      <span>+12% vs last week due to checkout campaign</span>
+    </div>
+  </section>
+
+  <section class="panel glass">
+    <div class="panel-head"><h2>Service health</h2><span class="muted small">Uptime, 30 days</span></div>
+    <div id="health"></div>
+  </section>
+
+  <section class="panel glass">
+    <div class="panel-head"><h2>Status code distribution</h2><span class="muted small">Last 60 min</span></div>
+    <div class="donut-wrap">
+      <svg id="donut" viewBox="0 0 120 120" width="92" height="92" role="img" aria-label="Status code distribution"></svg>
+      <ul class="legend" id="legend"></ul>
+    </div>
+  </section>
+</div>
+
+<div class="map-controls">
+  <div class="ctrl-stack glass">
+    <button class="ctrl" id="zoomIn" aria-label="Zoom in">+</button>
+    <button class="ctrl" id="zoomOut" aria-label="Zoom out">&minus;</button>
+  </div>
+  <div class="ctrl-stack glass layers-wrap">
+    <button class="ctrl" id="layersBtn" aria-label="Map layers">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
+    </button>
+    <div class="layers-pop glass" id="layersPop" hidden>
+      <label><input type="checkbox" data-layer="traffic" checked> Traffic flows</label>
+      <label><input type="checkbox" data-layer="beacons" checked> Incident beacons</label>
+      <label><input type="checkbox" data-layer="labels" checked> District names</label>
+      <label><input type="checkbox" data-layer="shadows" checked> Shadows</label>
+    </div>
+  </div>
+  <div class="minimap glass">
+    <canvas id="minimap" width="176" height="112" aria-label="District minimap"></canvas>
+  </div>
+</div>
+
+<div class="tooltip mono" id="tooltip" hidden></div>
+
+<div class="sheet-backdrop" id="sheet" hidden>
+  <section class="sheet glass" id="sheetBody"></section>
+</div>
+
+<script src="city-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

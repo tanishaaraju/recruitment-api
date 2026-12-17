@@ -1,0 +1,48 @@
+{
+  "test_id": "T03",
+  "test_case": "Constraint violation",
+  "detail": "PATCH a closed application (APPLICATION-0004) back to \"open\"",
+  "expected": "409 invalid_transition; allowed list is empty; record still \"closed\"",
+  "observed": "409 invalid_transition; allowed []; record still \"closed\"",
+  "pass_fail": "PASS",
+  "run_at": "2026-12-17T11:58:40.447Z",
+  "exchanges": [
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/applications/APPLICATION-0004/status",
+        "body": {
+          "status": "open"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "error": {
+            "code": "invalid_transition",
+            "message": "Cannot change status from \"closed\" to \"open\"",
+            "details": {
+              "allowed": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/applications/APPLICATION-0004/status"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "data": {
+            "application_id": "APPLICATION-0004",
+            "status": "closed",
+            "allowed_next": []
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "test_id": "T04",
+  "test_case": "Valid status change",
+  "detail": "PATCH APPLICATION-0011 from \"open\" to \"pending\"",
+  "expected": "200; status \"pending\"; changed true; summary shows open 8 / pending 11 / closed 5",
+  "observed": "200; status \"pending\"; changed true; open 8 / pending 11 / closed 5",
+  "pass_fail": "PASS",
+  "run_at": "2026-12-17T11:58:40.451Z",
+  "exchanges": [
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/applications/APPLICATION-0011/status",
+        "body": {
+          "status": "pending"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "data": {
+            "application_id": "APPLICATION-0011",
+            "role": "agent",
+            "status": "pending",
+            "submitted_date": "Submitted Date 1",
+            "reviewer_role": "recruiter"
+          },
+          "changed": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/applications/summary"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "data": {
+            "total": 24,
+            "by_status": {
+              "open": 8,
+              "pending": 11,
+              "closed": 5
+            },
+            "by_role": {
+              "owner": 10,
+              "agent": 8,
+              "requester": 6
+            },
+            "by_reviewer_role": {
+              "recruiter": 15,
+              "viewer": 9
+            },
+            "status_changes": 1,
+            "non_iso_submitted_dates": 24
+          }
+        }
+      }
+    }
+  ]
+}

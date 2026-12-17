@@ -1,0 +1,41 @@
+{
+  "test_id": "T06",
+  "test_case": "Unknown and malformed id",
+  "detail": "GET APPLICATION-9999 and GET a malformed id",
+  "expected": "APPLICATION-9999 -> 404 not_found; \"abc\" -> 400 invalid_id",
+  "observed": "APPLICATION-9999 -> 404 not_found; \"abc\" -> 400 invalid_id",
+  "pass_fail": "PASS",
+  "run_at": "2026-12-17T11:58:40.455Z",
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/applications/APPLICATION-9999"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "Application APPLICATION-9999 was not found"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/applications/abc"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "invalid_id",
+            "message": "application_id must look like APPLICATION-0001"
+          }
+        }
+      }
+    }
+  ]
+}

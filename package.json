@@ -1,0 +1,14 @@
+{
+  "name": "recruitment-portal-api",
+  "version": "1.0.0",
+  "description": "Simulated recruitment portal: application create/list/status API with an API City dashboard. Synthetic data only.",
+  "main": "src/server.js",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/api.test.js",
+    "validate": "node scripts/run-validation.js"
+  },
+  "license": "UNLICENSED"
+}

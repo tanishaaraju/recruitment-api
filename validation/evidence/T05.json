@@ -1,0 +1,109 @@
+{
+  "test_id": "T05",
+  "test_case": "List with filter",
+  "detail": "GET /api/applications?status=open and ?status=archived",
+  "expected": "status=open -> 200 with 9 records, all \"open\"; unknown status -> 400 invalid_value",
+  "observed": "status=open -> 200 with 9 records, all open: true; status=archived -> 400 invalid_value",
+  "pass_fail": "PASS",
+  "run_at": "2026-12-17T11:58:40.453Z",
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/applications?status=open"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "total": 9,
+          "limit": 50,
+          "offset": 0,
+          "data": [
+            {
+              "application_id": "APPLICATION-0011",
+              "role": "agent",
+              "status": "open",
+              "submitted_date": "Submitted Date 1",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0015",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 5",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0016",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 1",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0017",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 2",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0018",
+              "role": "requester",
+              "status": "open",
+              "submitted_date": "Submitted Date 3",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0020",
+              "role": "requester",
+              "status": "open",
+              "submitted_date": "Submitted Date 5",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0022",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 2",
+              "reviewer_role": "recruiter"
+            },
+            {
+              "application_id": "APPLICATION-0023",
+              "role": "agent",
+              "status": "open",
+              "submitted_date": "Submitted Date 3",
+              "reviewer_role": "viewer"
+            },
+            {
+              "application_id": "APPLICATION-0024",
+              "role": "owner",
+              "status": "open",
+              "submitted_date": "Submitted Date 4",
+              "reviewer_role": "viewer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/applications?status=archived"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "invalid_value",
+            "message": "status must be one of: open, pending, closed",
+            "details": {
+              "field": "status",
+              "received": "archived"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

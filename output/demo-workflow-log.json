@@ -1,0 +1,69 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/api/applications",
+      "body": {
+        "role": "requester",
+        "reviewer_role": "viewer",
+        "submitted_date": "2026-12-17"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "data": {
+          "application_id": "APPLICATION-0025",
+          "role": "requester",
+          "status": "open",
+          "submitted_date": "2026-12-17",
+          "reviewer_role": "viewer"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0011/status",
+      "body": {
+        "status": "pending"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "application_id": "APPLICATION-0011",
+          "role": "agent",
+          "status": "pending",
+          "submitted_date": "Submitted Date 1",
+          "reviewer_role": "recruiter"
+        },
+        "changed": true
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0002/status",
+      "body": {
+        "status": "closed"
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "application_id": "APPLICATION-0002",
+          "role": "agent",
+          "status": "closed",
+          "submitted_date": "Submitted Date 2",
+          "reviewer_role": "viewer"
+        },
+        "changed": true
+      }
+    }
+  }
+]
